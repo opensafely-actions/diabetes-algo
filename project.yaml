@@ -8,14 +8,15 @@ actions:
         dataset: output/input_Eastwood.csv
 
   data_process_Eastwood:
-    run: r:v2 analysis/data_process.R --algorithm=Eastwood --df_input input_Eastwood.csv --df_output data_processed.csv.gz
+    run: r:v2 analysis/data_process.R --algorithm=Eastwood --df_input input_Eastwood.csv --df_output data_processed.csv.gz --flowchart=TRUE
     needs:
     - generate_dataset_Eastwood
     outputs:
       highly_sensitive:
         csv.gz: output/Eastwood/data_processed.csv.gz
-      #moderately_sensitive:
-      #  arguments: output/args-data_processed.csv
+      moderately_sensitive:
+        flowchart: output/Eastwood/data_processed_flowchart.svg
+        flowchart_counts: output/Eastwood/data_processed_flowchart_counts.csv
 
   generate_dataset_Eastwood_2:
       run: ehrql:v1 generate-dataset analysis/dataset_definition_Eastwood.py --output output/input_Eastwood2.csv
@@ -74,14 +75,15 @@ actions:
         dataset: output/input_DDSC.csv
 
   data_process_DDSC:
-    run: r:v2 analysis/data_process.R --algorithm=DDSC --df_input input_DDSC.csv --df_output data_processed.csv.gz
+    run: r:v2 analysis/data_process.R --algorithm=DDSC --df_input input_DDSC.csv --df_output data_processed.csv.gz --flowchart=TRUE
     needs:
     - generate_dataset_DDSC
     outputs:
       highly_sensitive:
         csv.gz: output/DDSC/data_processed.csv.gz
-      #moderately_sensitive:
-      #  arguments: output/args-data_processed.csv
+      moderately_sensitive:
+        flowchart: output/DDSC/data_processed_flowchart.svg
+        flowchart_counts: output/DDSC/data_processed_flowchart_counts.csv
 
   generate_dataset_DDSC_2:
       run: ehrql:v1 generate-dataset analysis/dataset_definition_DDSC.py --output output/input_DDSC2.csv

@@ -51,6 +51,13 @@ option_list <- list(
     metavar = "TRUE/FALSE"
   ),
   make_option(
+    "--flowchart",
+    type = "logical",
+    default = FALSE,
+    help = "Logical, indicating whether the annotated flowchart (number of patients following each arrow, midpoint 6 rounded) is saved as <df_output name>_flowchart.svg and <df_output name>_flowchart_counts.csv in output/DDSC [default %default]",
+    metavar = "TRUE/FALSE"
+  ),
+  make_option(
     "--birth_date",
     type = "character",
     default = "birth_date",
@@ -305,6 +312,25 @@ core <- core %>%
 ################################################################################
 print("Apply the diabetes algorithm")
 core <- fn_diabetes_algorithm(core, column_mapping)
+
+################################################################################
+# Annotated flowchart (needs the step_ helper variables, so before removing them)
+################################################################################
+if (opt$flowchart == TRUE) {
+  print("Create the annotated flowchart (midpoint 6 rounded counts)")
+  source(here::here("analysis", "functions", "fn_flowchart.R"))
+  fn_flowchart(
+    data = core,
+    edges_path = here::here("analysis", "DDSC", "flowchart", "flowchart_edges.csv"),
+    template_path = here::here("analysis", "DDSC", "flowchart", "flowchart_template.svg"),
+    categories = c("DM_other", "T1DM", "T2DM", "DM_NOS", "DM_unlikely"),
+    output_stem = here::here(
+      "output",
+      "DDSC",
+      paste0(sub("\\.(csv\\.gz|csv|rds)$", "", opt$df_output), "_flowchart")
+    )
+  )
+}
 
 ################################################################################
 # Merge the core back to the user data

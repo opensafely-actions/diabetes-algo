@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DDSC diabetes algorithm (v2.0): annotated flowchart template.
+     {{<key>_n}} / {{<key>_pct}} placeholders are filled by analysis/functions/fn_flowchart.R
+     with midpoint 6 rounded counts (keys: see analysis/DDSC/flowchart/flowchart_edges.csv). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1830" viewBox="0 0 1100 1830">
+  <defs>
+    <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a8f3a"/></marker>
+    <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d7192d"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6a4fbf"/></marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .title { font-size: 20px; font-weight: bold; fill: #3d2a85; }
+    .subtitle { font-size: 12px; fill: #555; }
+    .step { fill: #efeafb; stroke: #6a4fbf; stroke-width: 2; }
+    .cohort { fill: #7b5fc7; stroke: #4b3596; stroke-width: 2; }
+    .final { fill: #e0182d; stroke: #7a0a16; stroke-width: 2; }
+    .wt { fill: #fff; font-weight: bold; }
+    .b { font-weight: bold; }
+    .i { font-style: italic; }
+    .ey { fill: none; stroke: #1a8f3a; stroke-width: 1.8; marker-end: url(#ay); }
+    .en { fill: none; stroke: #d7192d; stroke-width: 1.8; marker-end: url(#an); }
+    .eg { fill: none; stroke: #6a4fbf; stroke-width: 1.8; stroke-dasharray: 5 4; marker-end: url(#ag); }
+    .ly { fill: #1a8f3a; font-weight: bold; font-size: 13px; }
+    .ln { fill: #d7192d; font-weight: bold; font-size: 13px; }
+    .cy, .cn { font-size: 11px; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .cy { fill: #1a8f3a; }
+    .cn { fill: #d7192d; }
+    .note { font-size: 11.5px; fill: #333; }
+  </style>
+  <rect width="1100" height="1830" fill="#fff"/>
+
+  <text x="20" y="34" class="title">DDSC diabetes algorithm (v2.0): patient flow</text>
+  <text x="20" y="54" class="subtitle">Number of patients following each arrow, with % of the patients entering that step</text>
+
+  <!-- Input dataset -->
+  <rect x="290" y="70" width="230" height="60" rx="10" class="cohort"/>
+  <text x="405" y="95" text-anchor="middle" class="wt" font-size="14">Input dataset</text>
+  <text x="405" y="116" text-anchor="middle" class="wt">N = {{total_n}} ({{total_pct}})</text>
+  <polyline points="405,130 405,178" class="eg"/>
+
+  <!-- Step 1 -->
+  <rect x="290" y="180" width="230" height="60" rx="10" class="step"/>
+  <text x="405" y="204" text-anchor="middle" class="b">Step 1</text>
+  <text x="405" y="222" text-anchor="middle">Any Diabetes Other codes</text>
+  <polyline points="520,210 658,210" class="ey"/>
+  <text x="530" y="203" class="ly">YES</text>
+  <text x="530" y="226" class="cy">N = {{s1_yes_n}}</text>
+  <text x="530" y="239" class="cy">({{s1_yes_pct}})</text>
+  <polyline points="405,240 405,298" class="en"/>
+  <text x="397" y="265" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="262" class="cn">N = {{s1_no_n}}</text>
+  <text x="413" y="275" class="cn">({{s1_no_pct}})</text>
+
+  <!-- Final: Diabetes Other -->
+  <rect x="660" y="175" width="200" height="70" rx="10" class="final"/>
+  <text x="760" y="198" text-anchor="middle" class="wt" font-size="14">Diabetes Other</text>
+  <text x="760" y="218" text-anchor="middle" class="wt">N = {{final_DM_other_n}}</text>
+  <text x="760" y="235" text-anchor="middle" class="wt">({{final_DM_other_pct}})</text>
+
+  <!-- Step 2 -->
+  <rect x="290" y="300" width="230" height="95" rx="10" class="step"/>
+  <text x="405" y="322" text-anchor="middle" class="b">Step 2</text>
+  <text x="405" y="339" text-anchor="middle">Prescribing data coverage</text>
+  <text x="405" y="355" text-anchor="middle">available</text>
+  <text x="405" y="371" text-anchor="middle" class="i">Not available if died before</text>
+  <text x="405" y="386" text-anchor="middle" class="i">prescribing coverage starts</text>
+  <polyline points="520,325 555,325 555,690 522,690" class="en"/>
+  <text x="563" y="320" class="ln">NO</text>
+  <text x="563" y="337" class="cn">N = {{s2_no_n}}</text>
+  <text x="563" y="350" class="cn">({{s2_no_pct}})</text>
+  <polyline points="405,395 405,453" class="ey"/>
+  <text x="397" y="420" text-anchor="end" class="ly">YES</text>
+  <text x="413" y="417" class="cy">N = {{s2_yes_n}}</text>
+  <text x="413" y="430" class="cy">({{s2_yes_pct}})</text>
+
+  <!-- Step 3 -->
+  <rect x="290" y="455" width="230" height="140" rx="10" class="step"/>
+  <text x="405" y="477" text-anchor="middle" class="b">Step 3</text>
+  <text x="405" y="494" text-anchor="middle">Not currently on insulin</text>
+  <text x="405" y="510" text-anchor="middle" class="i">No prescription in the 6 months</text>
+  <text x="405" y="524" text-anchor="middle" class="i">before the last observable date</text>
+  <text x="405" y="541" text-anchor="middle">AND</text>
+  <text x="405" y="558" text-anchor="middle">&gt;1 year from diagnosis to</text>
+  <text x="405" y="574" text-anchor="middle">last observable date</text>
+  <polyline points="520,485 658,485" class="ey"/>
+  <text x="565" y="478" class="ly">YES</text>
+  <text x="565" y="501" class="cy">N = {{s3_yes_n}}</text>
+  <text x="565" y="514" class="cy">({{s3_yes_pct}})</text>
+  <polyline points="405,595 405,658" class="en"/>
+  <text x="397" y="625" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="622" class="cn">N = {{s3_no_n}}</text>
+  <text x="413" y="635" class="cn">({{s3_no_pct}})</text>
+
+  <!-- Step 3.1 -->
+  <rect x="660" y="455" width="200" height="60" rx="10" class="step"/>
+  <text x="760" y="479" text-anchor="middle" class="b">Step 3.1</text>
+  <text x="760" y="497" text-anchor="middle">Any Diabetes Type 2 codes</text>
+  <polyline points="860,485 1020,485 1020,878" class="ey"/>
+  <text x="870" y="478" class="ly">YES</text>
+  <text x="1012" y="510" text-anchor="end" class="cy">N = {{s3_1_yes_n}}</text>
+  <text x="1012" y="523" text-anchor="end" class="cy">({{s3_1_yes_pct}})</text>
+  <polyline points="760,515 760,545 615,545 615,1255 470,1255 470,1278" class="en"/>
+  <text x="752" y="535" text-anchor="end" class="ln">NO</text>
+  <text x="768" y="532" class="cn">N = {{s3_1_no_n}}</text>
+  <text x="768" y="545" class="cn">({{s3_1_no_pct}})</text>
+
+  <!-- Step 4 -->
+  <rect x="290" y="660" width="230" height="60" rx="10" class="step"/>
+  <text x="405" y="682" text-anchor="middle" class="b">Step 4</text>
+  <text x="405" y="699" text-anchor="middle">Diabetes Type 1 codes AND</text>
+  <text x="405" y="714" text-anchor="middle">NO Diabetes Type 2 codes</text>
+  <polyline points="290,690 202,690" class="ey"/>
+  <text x="282" y="683" text-anchor="end" class="ly">YES</text>
+  <text x="246" y="706" text-anchor="middle" class="cy">N = {{s4_yes_n}}</text>
+  <text x="246" y="719" text-anchor="middle" class="cy">({{s4_yes_pct}})</text>
+  <polyline points="405,720 405,778" class="en"/>
+  <text x="397" y="750" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="747" class="cn">N = {{s4_no_n}}</text>
+  <text x="413" y="760" class="cn">({{s4_no_pct}})</text>
+
+  <!-- Final: Diabetes Type 1 -->
+  <rect x="20" y="655" width="180" height="70" rx="10" class="final"/>
+  <text x="110" y="678" text-anchor="middle" class="wt" font-size="14">Diabetes Type 1</text>
+  <text x="110" y="698" text-anchor="middle" class="wt">N = {{final_T1DM_n}}</text>
+  <text x="110" y="715" text-anchor="middle" class="wt">({{final_T1DM_pct}})</text>
+
+  <!-- Step 5 -->
+  <rect x="290" y="780" width="230" height="60" rx="10" class="step"/>
+  <text x="405" y="802" text-anchor="middle" class="b">Step 5</text>
+  <text x="405" y="819" text-anchor="middle">Diabetes Type 2 codes AND</text>
+  <text x="405" y="834" text-anchor="middle">NO Diabetes Type 1 codes</text>
+  <polyline points="520,810 940,810 940,878" class="ey"/>
+  <text x="530" y="803" class="ly">YES</text>
+  <text x="530" y="826" class="cy">N = {{s5_yes_n}}</text>
+  <text x="530" y="839" class="cy">({{s5_yes_pct}})</text>
+  <polyline points="405,840 405,898" class="en"/>
+  <text x="397" y="870" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="867" class="cn">N = {{s5_no_n}}</text>
+  <text x="413" y="880" class="cn">({{s5_no_pct}})</text>
+
+  <!-- Final: Diabetes Type 2 -->
+  <rect x="880" y="880" width="200" height="70" rx="10" class="final"/>
+  <text x="980" y="903" text-anchor="middle" class="wt" font-size="14">Diabetes Type 2</text>
+  <text x="980" y="923" text-anchor="middle" class="wt">N = {{final_T2DM_n}}</text>
+  <text x="980" y="940" text-anchor="middle" class="wt">({{final_T2DM_pct}})</text>
+
+  <!-- Step 6 -->
+  <rect x="290" y="900" width="230" height="60" rx="10" class="step"/>
+  <text x="405" y="922" text-anchor="middle" class="b">Step 6</text>
+  <text x="405" y="939" text-anchor="middle">Diabetes Type 1 codes AND</text>
+  <text x="405" y="954" text-anchor="middle">Diabetes Type 2 codes</text>
+  <polyline points="520,930 760,930 760,978" class="ey"/>
+  <text x="530" y="923" class="ly">YES</text>
+  <text x="530" y="946" class="cy">N = {{s6_yes_n}}</text>
+  <text x="530" y="959" class="cy">({{s6_yes_pct}})</text>
+  <polyline points="405,960 405,1058" class="en"/>
+  <text x="397" y="990" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="985" class="cn">N = {{s6_no_n}}</text>
+  <text x="413" y="998" class="cn">({{s6_no_pct}})</text>
+
+  <!-- Step 6.1 -->
+  <rect x="660" y="980" width="200" height="70" rx="10" class="step"/>
+  <text x="760" y="1002" text-anchor="middle" class="b">Step 6.1</text>
+  <text x="760" y="1020" text-anchor="middle">Type 1 code count &#247;</text>
+  <text x="760" y="1036" text-anchor="middle">Type 2 code count &gt; 1</text>
+  <polyline points="860,1015 980,1015 980,952" class="en"/>
+  <text x="868" y="1008" class="ln">NO</text>
+  <text x="868" y="1032" class="cn">N = {{s6_1_no_n}}</text>
+  <text x="868" y="1045" class="cn">({{s6_1_no_pct}})</text>
+  <polyline points="660,1030 150,1030 150,727" class="ey"/>
+  <text x="652" y="1023" text-anchor="end" class="ly">YES</text>
+  <text x="607" y="1009" text-anchor="end" class="cy">N = {{s6_1_yes_n}}</text>
+  <text x="607" y="1021" text-anchor="end" class="cy">({{s6_1_yes_pct}})</text>
+
+  <!-- Step 7 -->
+  <rect x="290" y="1060" width="230" height="80" rx="10" class="step"/>
+  <text x="405" y="1082" text-anchor="middle" class="b">Step 7</text>
+  <text x="405" y="1099" text-anchor="middle">Diagnosed age &lt;35 years AND</text>
+  <text x="405" y="1115" text-anchor="middle">on insulin within 1 year</text>
+  <text x="405" y="1131" text-anchor="middle">of diagnosis</text>
+  <polyline points="290,1100 100,1100 100,727" class="ey"/>
+  <text x="282" y="1093" text-anchor="end" class="ly">YES</text>
+  <text x="240" y="1116" text-anchor="middle" class="cy">N = {{s7_yes_n}}</text>
+  <text x="240" y="1129" text-anchor="middle" class="cy">({{s7_yes_pct}})</text>
+  <polyline points="405,1140 405,1278" class="en"/>
+  <text x="397" y="1172" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="1169" class="cn">N = {{s7_no_n}}</text>
+  <text x="413" y="1182" class="cn">({{s7_no_pct}})</text>
+
+  <!-- Step 8 -->
+  <rect x="290" y="1280" width="230" height="60" rx="10" class="step"/>
+  <text x="405" y="1304" text-anchor="middle" class="b">Step 8</text>
+  <text x="405" y="1322" text-anchor="middle">Any Diabetes NOS codes</text>
+  <polyline points="520,1310 940,1310 940,1478" class="ey"/>
+  <text x="530" y="1303" class="ly">YES</text>
+  <text x="530" y="1326" class="cy">N = {{s8_yes_n}}</text>
+  <text x="530" y="1339" class="cy">({{s8_yes_pct}})</text>
+  <polyline points="405,1340 405,1398" class="en"/>
+  <text x="397" y="1370" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="1367" class="cn">N = {{s8_no_n}}</text>
+  <text x="413" y="1380" class="cn">({{s8_no_pct}})</text>
+
+  <!-- Step 9 -->
+  <rect x="290" y="1400" width="230" height="130" rx="10" class="step"/>
+  <text x="405" y="1422" text-anchor="middle" class="b">Step 9</text>
+  <text x="405" y="1439" text-anchor="middle">&#8805;2 of the following:</text>
+  <text x="305" y="1458">&#8226; Antidiabetic/metformin</text>
+  <text x="315" y="1473">prescription ever</text>
+  <text x="305" y="1491">&#8226; &#8805;2 consecutive high HbA1c</text>
+  <text x="305" y="1509">&#8226; Insulin prescribed ever</text>
+  <polyline points="520,1515 878,1515" class="ey"/>
+  <text x="530" y="1508" class="ly">YES</text>
+  <text x="530" y="1531" class="cy">N = {{s9_yes_n}}</text>
+  <text x="530" y="1544" class="cy">({{s9_yes_pct}})</text>
+  <polyline points="405,1530 405,1598" class="en"/>
+  <text x="397" y="1560" text-anchor="end" class="ln">NO</text>
+  <text x="413" y="1557" class="cn">N = {{s9_no_n}}</text>
+  <text x="413" y="1570" class="cn">({{s9_no_pct}})</text>
+
+  <!-- Final: Diabetes NOS -->
+  <rect x="880" y="1480" width="200" height="70" rx="10" class="final"/>
+  <text x="980" y="1503" text-anchor="middle" class="wt" font-size="14">Diabetes NOS</text>
+  <text x="980" y="1523" text-anchor="middle" class="wt">N = {{final_DM_NOS_n}}</text>
+  <text x="980" y="1540" text-anchor="middle" class="wt">({{final_DM_NOS_pct}})</text>
+
+  <!-- Final: Diabetes Unlikely -->
+  <rect x="305" y="1600" width="200" height="70" rx="10" class="final"/>
+  <text x="405" y="1623" text-anchor="middle" class="wt" font-size="14">Diabetes Unlikely</text>
+  <text x="405" y="1643" text-anchor="middle" class="wt">N = {{final_DM_unlikely_n}}</text>
+  <text x="405" y="1660" text-anchor="middle" class="wt">({{final_DM_unlikely_pct}})</text>
+
+  <!-- Notes -->
+  <text x="20" y="1715" class="b" font-size="13">Notes</text>
+  <text x="20" y="1735" class="note">&#8226; N = number of patients following each arrow; % = share of the patients entering that step. Final-category % use the whole input dataset.</text>
+  <text x="20" y="1753" class="note">&#8226; Step 4 is reached from Step 2 (NO) and Step 3 (NO); Step 8 is reached from Step 3.1 (NO) and Step 7 (NO).</text>
+  <text x="20" y="1771" class="note">&#8226; Statistical disclosure control: all counts are rounded with midpoint 6 rounding (roundmid_any, to = 6), i.e. a rounded count x &gt; 0 stands for a true</text>
+  <text x="30" y="1787" class="note">count between x &#8722; 2 and x + 3. Percentages are derived from the rounded counts, so numbers may not add up exactly.</text>
+</svg>

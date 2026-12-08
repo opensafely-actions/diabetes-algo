@@ -90,6 +90,30 @@ The DDSC pipeline:
     first diabetes code. It is missing for DM\_unlikely
   - The output dataset is saved to `output/DDSC/`
 
+## Annotated flowchart (`--flowchart=TRUE`, optional)
+
+Both algorithms can also save an annotated version of their flowchart, showing how many patients follow each arrow (with the % of the patients entering that step) and end up in each final category. It is off by default; switch it on with `--flowchart=TRUE` (or `flowchart: TRUE` in the `config:`).
+
+Two files are written to `output/Eastwood/` or `output/DDSC/`, named after `--df_output` (e.g. `data_processed.csv.gz` gives):
+
+- `data_processed_flowchart.svg`: the annotated flowchart
+- `data_processed_flowchart_counts.csv`: the underlying counts, which output checkers need alongside the figure
+
+Both are disclosure-safe and can be declared as `moderately_sensitive` outputs: all counts and denominators use midpoint 6 rounding (`roundmid_any(x, to = 6)`, see the [OpenSAFELY SDC guidance](https://docs.opensafely.org/outputs/sdc/)), and percentages are derived from the rounded counts. The code is in `analysis/functions/fn_flowchart.R`; the flowchart templates and the list of arrows are in `analysis/Eastwood/flowchart/` and `analysis/DDSC/flowchart/`.
+
+```yaml
+diabetes_algo:
+  run: diabetes-algo:[version] --algorithm=DDSC --df_input=input.arrow --flowchart=TRUE
+  needs:
+  - generate_dataset
+  outputs:
+    highly_sensitive:
+      csv.gz: output/DDSC/data_processed.csv.gz
+    moderately_sensitive:
+      flowchart: output/DDSC/data_processed_flowchart.svg
+      flowchart_counts: output/DDSC/data_processed_flowchart_counts.csv
+```
+
 ## Usage
 
 The input variables/arguments/options to the action are specified using

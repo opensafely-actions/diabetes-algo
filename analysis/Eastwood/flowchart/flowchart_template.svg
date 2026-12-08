@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Eastwood diabetes algorithm: annotated flowchart template.
+     {{<key>_n}} / {{<key>_pct}} placeholders are filled by analysis/functions/fn_flowchart.R
+     with midpoint 6 rounded counts (keys: see analysis/Eastwood/flowchart/flowchart_edges.csv). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="1555" viewBox="0 0 1110 1555">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3a6fc4"/></marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .title { font-size: 20px; font-weight: bold; fill: #1a1a1a; }
+    .subtitle { font-size: 12px; fill: #555; }
+    .box { fill: #fff; stroke: #1a1a1a; stroke-width: 1.5; }
+    .final { fill: #f3f6fc; stroke: #1a1a1a; stroke-width: 2; }
+    .ft { font-size: 16px; font-weight: bold; }
+    .b { font-weight: bold; }
+    .sm { font-size: 11.5px; }
+    .e { fill: none; stroke: #3a6fc4; stroke-width: 1.6; marker-end: url(#ab); }
+    .e0 { fill: none; stroke: #3a6fc4; stroke-width: 1.6; }
+    .l { fill: #d7192d; font-weight: bold; font-size: 13px; }
+    .c { font-size: 11px; fill: #333; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .note { font-size: 11.5px; fill: #333; }
+  </style>
+  <rect width="1110" height="1555" fill="#fff"/>
+
+  <text x="20" y="32" class="title">Eastwood diabetes algorithm: patient flow</text>
+
+  <!-- Input dataset -->
+  <rect x="20" y="50" width="1070" height="85" class="box"/>
+  <text x="555" y="74" text-anchor="middle" class="b" font-size="13.5">Diabetes diagnostic / medication / care process codes from both primary and secondary care, ethnicity,</text>
+  <text x="555" y="92" text-anchor="middle" class="b" font-size="13.5">age at first diabetes diagnostic code, and maximum available HbA1c</text>
+  <text x="555" y="120" text-anchor="middle" font-size="13">Input dataset: N = {{total_n}} ({{total_pct}})</text>
+  <polyline points="510,135 510,178" class="e"/>
+
+  <!-- Step 1 -->
+  <rect x="380" y="180" width="260" height="40" class="box"/>
+  <text x="510" y="205" text-anchor="middle">1. Any gestational diabetes code</text>
+  <polyline points="640,200 778,200" class="e"/>
+  <text x="709" y="193" text-anchor="middle" class="l">Y</text>
+  <text x="709" y="214" text-anchor="middle" class="c">N = {{s1_yes_n}}</text>
+  <text x="709" y="226" text-anchor="middle" class="c">({{s1_yes_pct}})</text>
+  <polyline points="510,220 510,298" class="e"/>
+  <text x="502" y="252" text-anchor="end" class="l">N</text>
+  <text x="518" y="246" class="c">N = {{s1_no_n}}</text>
+  <text x="518" y="258" class="c">({{s1_no_pct}})</text>
+
+  <!-- Step 1a -->
+  <rect x="780" y="180" width="220" height="40" class="box"/>
+  <text x="890" y="205" text-anchor="middle">1a. Any type 1 / type 2 codes</text>
+  <polyline points="850,220 850,272 600,272 600,298" class="e"/>
+  <text x="858" y="250" class="l">Y</text>
+  <text x="725" y="252" text-anchor="middle" class="c">N = {{s1a_yes_n}}</text>
+  <text x="725" y="264" text-anchor="middle" class="c">({{s1a_yes_pct}})</text>
+  <polyline points="950,220 950,338" class="e"/>
+  <text x="958" y="262" class="l">N</text>
+  <text x="958" y="278" class="c">N = {{s1a_no_n}}</text>
+  <text x="958" y="290" class="c">({{s1a_no_pct}})</text>
+
+  <!-- Final: Gestational diabetes -->
+  <rect x="850" y="340" width="220" height="60" class="final"/>
+  <text x="960" y="365" text-anchor="middle" class="ft">Gestational diabetes</text>
+  <text x="960" y="388" text-anchor="middle">N = {{final_GDM_n}} ({{final_GDM_pct}})</text>
+
+  <!-- Step 2 -->
+  <rect x="380" y="300" width="260" height="40" class="box"/>
+  <text x="510" y="325" text-anchor="middle">2. Non-metformin oral anti-diabetic</text>
+  <polyline points="640,320 805,320 805,598" class="e"/>
+  <text x="650" y="313" class="l">Y</text>
+  <text x="650" y="336" class="c">N = {{s2_yes_n}}</text>
+  <text x="650" y="348" class="c">({{s2_yes_pct}})</text>
+  <polyline points="510,340 510,408" class="e"/>
+  <text x="502" y="372" text-anchor="end" class="l">N</text>
+  <text x="518" y="366" class="c">N = {{s2_no_n}}</text>
+  <text x="518" y="378" class="c">({{s2_no_pct}})</text>
+
+  <!-- Final: Type 1 diabetes -->
+  <rect x="10" y="240" width="280" height="60" class="final"/>
+  <text x="150" y="265" text-anchor="middle" class="ft">Type 1 diabetes</text>
+  <text x="150" y="288" text-anchor="middle">N = {{final_T1DM_n}} ({{final_T1DM_pct}})</text>
+
+  <!-- Step 3 -->
+  <rect x="380" y="410" width="260" height="40" class="box"/>
+  <text x="510" y="435" text-anchor="middle">3. Type 1 code and no type 2 code</text>
+  <polyline points="380,430 265,430 265,302" class="e"/>
+  <text x="372" y="423" text-anchor="end" class="l">Y</text>
+  <text x="372" y="446" text-anchor="end" class="c">N = {{s3_yes_n}}</text>
+  <text x="372" y="458" text-anchor="end" class="c">({{s3_yes_pct}})</text>
+  <polyline points="510,450 510,518" class="e"/>
+  <text x="502" y="482" text-anchor="end" class="l">N</text>
+  <text x="518" y="476" class="c">N = {{s3_no_n}}</text>
+  <text x="518" y="488" class="c">({{s3_no_pct}})</text>
+
+  <!-- Step 4 -->
+  <rect x="380" y="520" width="260" height="40" class="box"/>
+  <text x="510" y="545" text-anchor="middle">4. Type 2 code and no type 1 code</text>
+  <polyline points="640,540 745,540 745,598" class="e"/>
+  <text x="650" y="533" class="l">Y</text>
+  <text x="650" y="556" class="c">N = {{s4_yes_n}}</text>
+  <text x="650" y="568" class="c">({{s4_yes_pct}})</text>
+  <polyline points="510,560 510,628" class="e"/>
+  <text x="502" y="592" text-anchor="end" class="l">N</text>
+  <text x="518" y="586" class="c">N = {{s4_no_n}}</text>
+  <text x="518" y="598" class="c">({{s4_no_pct}})</text>
+
+  <!-- Final: Type 2 diabetes -->
+  <rect x="680" y="600" width="240" height="60" class="final"/>
+  <text x="800" y="625" text-anchor="middle" class="ft">Type 2 diabetes</text>
+  <text x="800" y="648" text-anchor="middle">N = {{final_T2DM_n}} ({{final_T2DM_pct}})</text>
+
+  <!-- Step 5 -->
+  <rect x="380" y="630" width="260" height="62" class="box"/>
+  <text x="510" y="650" text-anchor="middle" class="sm">5. Aged &lt;35yrs (&lt;30 yrs for South Asian</text>
+  <text x="510" y="666" text-anchor="middle" class="sm">and African Caribbeans) at 1st diagnostic</text>
+  <text x="510" y="682" text-anchor="middle" class="sm">code (type 1/ type 2/ other diagnostic code) <tspan font-size="9" baseline-shift="super">#</tspan></text>
+  <polyline points="380,661 225,661 225,302" class="e"/>
+  <text x="372" y="654" text-anchor="end" class="l">Y</text>
+  <text x="372" y="677" text-anchor="end" class="c">N = {{s5_yes_n}}</text>
+  <text x="372" y="689" text-anchor="end" class="c">({{s5_yes_pct}})</text>
+  <polyline points="510,692 510,758" class="e"/>
+  <text x="502" y="724" text-anchor="end" class="l">N</text>
+  <text x="518" y="718" class="c">N = {{s5_no_n}}</text>
+  <text x="518" y="730" class="c">({{s5_no_pct}})</text>
+
+  <!-- Step 6 -->
+  <rect x="380" y="760" width="260" height="40" class="box"/>
+  <text x="510" y="785" text-anchor="middle">6. Type 1 and type 2 codes present</text>
+  <polyline points="380,780 292,780" class="e"/>
+  <text x="335" y="773" text-anchor="middle" class="l">Y</text>
+  <text x="335" y="796" text-anchor="middle" class="c">N = {{s6_yes_n}}</text>
+  <text x="335" y="808" text-anchor="middle" class="c">({{s6_yes_pct}})</text>
+  <polyline points="510,800 510,1178" class="e"/>
+  <text x="502" y="832" text-anchor="end" class="l">N</text>
+  <text x="518" y="826" class="c">N = {{s6_no_n}}</text>
+  <text x="518" y="838" class="c">({{s6_no_pct}})</text>
+
+  <!-- Step 6a -->
+  <rect x="125" y="758" width="165" height="44" class="box"/>
+  <text x="207" y="776" text-anchor="middle" class="sm">6a. Type 1 only recorded</text>
+  <text x="207" y="792" text-anchor="middle" class="sm">in primary care</text>
+  <polyline points="160,758 160,302" class="e"/>
+  <text x="168" y="748" class="l">Y</text>
+  <text x="182" y="730" class="c">N = {{s6a_yes_n}}</text>
+  <text x="182" y="742" class="c">({{s6a_yes_pct}})</text>
+  <polyline points="207,802 207,846" class="e"/>
+  <text x="199" y="828" text-anchor="end" class="l">N</text>
+  <text x="215" y="822" class="c">N = {{s6a_no_n}}</text>
+  <text x="215" y="834" class="c">({{s6a_no_pct}})</text>
+
+  <!-- Step 6b -->
+  <rect x="125" y="848" width="165" height="44" class="box"/>
+  <text x="207" y="866" text-anchor="middle" class="sm">6b. Type 2 only recorded</text>
+  <text x="207" y="882" text-anchor="middle" class="sm">in primary care</text>
+  <polyline points="290,870 345,870 345,1410" class="e0"/>
+  <text x="300" y="863" class="l">Y</text>
+  <text x="353" y="880" class="c">N = {{s6b_yes_n}}</text>
+  <text x="353" y="892" class="c">({{s6b_yes_pct}})</text>
+  <polyline points="207,892 207,936" class="e"/>
+  <text x="199" y="918" text-anchor="end" class="l">N</text>
+  <text x="215" y="912" class="c">N = {{s6b_no_n}}</text>
+  <text x="215" y="924" class="c">({{s6b_no_pct}})</text>
+
+  <!-- Step 6c -->
+  <rect x="125" y="938" width="165" height="44" class="box"/>
+  <text x="207" y="956" text-anchor="middle" class="sm">6c. N type 1 codes &gt;</text>
+  <text x="207" y="972" text-anchor="middle" class="sm">N type 2 codes</text>
+  <polyline points="125,960 100,960 100,302" class="e"/>
+  <text x="112" y="953" text-anchor="middle" class="l">Y</text>
+  <text x="60" y="975" text-anchor="middle" class="c">N = {{s6c_yes_n}}</text>
+  <text x="60" y="987" text-anchor="middle" class="c">({{s6c_yes_pct}})</text>
+  <polyline points="207,982 207,1026" class="e"/>
+  <text x="199" y="1008" text-anchor="end" class="l">N</text>
+  <text x="215" y="1002" class="c">N = {{s6c_no_n}}</text>
+  <text x="215" y="1014" class="c">({{s6c_no_pct}})</text>
+
+  <!-- Step 6d -->
+  <rect x="125" y="1028" width="165" height="44" class="box"/>
+  <text x="207" y="1046" text-anchor="middle" class="sm">6d. N type 2 codes &gt;</text>
+  <text x="207" y="1062" text-anchor="middle" class="sm">N type 1 codes</text>
+  <polyline points="290,1050 345,1050" class="e0"/>
+  <text x="300" y="1043" class="l">Y</text>
+  <text x="353" y="1060" class="c">N = {{s6d_yes_n}}</text>
+  <text x="353" y="1072" class="c">({{s6d_yes_pct}})</text>
+  <polyline points="207,1072 207,1116" class="e"/>
+  <text x="199" y="1098" text-anchor="end" class="l">N</text>
+  <text x="215" y="1092" class="c">N = {{s6d_no_n}}</text>
+  <text x="215" y="1104" class="c">({{s6d_no_pct}})</text>
+
+  <!-- Step 6e -->
+  <rect x="125" y="1118" width="165" height="44" class="box"/>
+  <text x="207" y="1136" text-anchor="middle" class="sm">6e. Type 2 code more</text>
+  <text x="207" y="1152" text-anchor="middle" class="sm">recent than type 1 *</text>
+  <polyline points="207,1162 207,1410" class="e0"/>
+  <text x="199" y="1192" text-anchor="end" class="l">Y</text>
+  <text x="215" y="1186" class="c">N = {{s6e_yes_n}}</text>
+  <text x="215" y="1198" class="c">({{s6e_yes_pct}})</text>
+  <polyline points="125,1140 22,1140 22,302" class="e"/>
+  <text x="112" y="1133" text-anchor="middle" class="l">N</text>
+  <text x="72" y="1156" text-anchor="middle" class="c">N = {{s6e_no_n}}</text>
+  <text x="72" y="1168" text-anchor="middle" class="c">({{s6e_no_pct}})</text>
+
+  <!-- Steps 6b, 6d and 6e (Y) to Type 2 diabetes -->
+  <polyline points="207,1410 1080,1410 1080,630 922,630" class="e"/>
+
+  <!-- Step 7 -->
+  <rect x="380" y="1180" width="260" height="70" class="box"/>
+  <text x="510" y="1201" text-anchor="middle">7. Diabetes medication or</text>
+  <text x="510" y="1218" text-anchor="middle">&gt;5 care process codes or</text>
+  <text x="510" y="1235" text-anchor="middle">HbA1c &#8805; 47.5 mmol/mol</text>
+  <polyline points="640,1215 778,1215" class="e"/>
+  <text x="709" y="1208" text-anchor="middle" class="l">Y</text>
+  <text x="709" y="1230" text-anchor="middle" class="c">N = {{s7_yes_n}}</text>
+  <text x="709" y="1242" text-anchor="middle" class="c">({{s7_yes_pct}})</text>
+  <polyline points="510,1250 510,1308" class="e"/>
+  <text x="502" y="1282" text-anchor="end" class="l">N</text>
+  <text x="518" y="1276" class="c">N = {{s7_no_n}}</text>
+  <text x="518" y="1288" class="c">({{s7_no_pct}})</text>
+
+  <!-- Final: Diabetes unspecified type (other) -->
+  <rect x="780" y="1180" width="240" height="70" class="final"/>
+  <text x="900" y="1203" text-anchor="middle" class="ft">Diabetes unspecified</text>
+  <text x="900" y="1221" text-anchor="middle" class="ft">type (other)</text>
+  <text x="900" y="1241" text-anchor="middle">N = {{final_DM_other_n}} ({{final_DM_other_pct}})</text>
+
+  <!-- Final: Diabetes unlikely -->
+  <rect x="390" y="1310" width="240" height="60" class="final"/>
+  <text x="510" y="1335" text-anchor="middle" class="ft">Diabetes unlikely</text>
+  <text x="510" y="1358" text-anchor="middle">N = {{final_DM_unlikely_n}} ({{final_DM_unlikely_pct}})</text>
+
+  <!-- Notes -->
+  <text x="20" y="1448" class="b" font-size="13">Notes</text>
+  <text x="20" y="1467" class="note">&#8226; N = number of patients following each arrow; % = share of the patients entering that step. Final-category % use the whole input dataset.</text>
+  <text x="20" y="1484" class="note">&#8226; Codes are used from both primary and secondary care, except for steps 6a and 6b (primary care codes only). # Step 5: if age is missing, the "N" arrow is followed.</text>
+  <text x="20" y="1501" class="note">* Step 6e: if the type 2 and type 1 codes have the same date, type 1 overrules type 2.</text>
+  <text x="20" y="1518" class="note">&#8226; Statistical disclosure control: counts rounded with midpoint 6 rounding (roundmid_any, to = 6; a rounded count x &gt; 0 stands for x &#8722; 2 to x + 3);</text>
+  <text x="30" y="1534" class="note">percentages derived from the rounded counts, so numbers may not add up exactly.</text>
+</svg>

@@ -1,0 +1,27 @@
+key,step,answer,target,description
+s1_yes,step_1,Yes,,Step 1 Y (any gestational diabetes code) -> Step 1a
+s1_no,step_1,No,,Step 1 N -> Step 2
+s1a_yes,step_1a,Yes,,Step 1a Y (any type 1 / type 2 codes) -> Step 2
+s1a_no,step_1a,No,GDM,Step 1a N -> Gestational diabetes
+s2_yes,step_2,Yes,T2DM,Step 2 Y (non-metformin oral antidiabetic) -> Type 2
+s2_no,step_2,No,,Step 2 N -> Step 3
+s3_yes,step_3,Yes,T1DM,Step 3 Y (type 1 code and no type 2 code) -> Type 1
+s3_no,step_3,No,,Step 3 N -> Step 4
+s4_yes,step_4,Yes,T2DM,Step 4 Y (type 2 code and no type 1 code) -> Type 2
+s4_no,step_4,No,,Step 4 N -> Step 5
+s5_yes,step_5,Yes,T1DM,Step 5 Y (aged <35 yrs (<30 yrs) at first diagnostic code) -> Type 1
+s5_no,step_5,No,,Step 5 N -> Step 6
+s6_yes,step_6,Yes,,Step 6 Y (type 1 and type 2 codes present) -> Step 6a
+s6_no,step_6,No,,Step 6 N -> Step 7
+s6a_yes,step_6a,Yes,T1DM,Step 6a Y (type 1 only recorded in primary care) -> Type 1
+s6a_no,step_6a,No,,Step 6a N -> Step 6b
+s6b_yes,step_6b,Yes,T2DM,Step 6b Y (type 2 only recorded in primary care) -> Type 2
+s6b_no,step_6b,No,,Step 6b N -> Step 6c
+s6c_yes,step_6c,Yes,T1DM,Step 6c Y (N type 1 > N type 2 codes) -> Type 1
+s6c_no,step_6c,No,,Step 6c N -> Step 6d
+s6d_yes,step_6d,Yes,T2DM,Step 6d Y (N type 2 > N type 1 codes) -> Type 2
+s6d_no,step_6d,No,,Step 6d N -> Step 6e
+s6e_yes,step_6e,Yes,T2DM,Step 6e Y (type 2 code more recent than type 1) -> Type 2
+s6e_no,step_6e,No,T1DM,Step 6e N -> Type 1
+s7_yes,step_7,Yes,DM_other,Step 7 Y (diabetes medication / >5 care process codes / HbA1c >=47.5) -> Diabetes other
+s7_no,step_7,No,DM_unlikely,Step 7 N -> Diabetes unlikely

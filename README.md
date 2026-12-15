@@ -10,10 +10,10 @@ reusable action for the OpenSAFELY framework.
 The action implements two diabetes adjudication algorithms. Users choose
 which one to run with the `--algorithm` argument:
 
-| `--algorithm`        | Algorithm                                                                                   | Input variables | Diabetes types (variable `cat_diabetes`)     |
-| -------------------- | ------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------- |
-| `Eastwood` (default) | Eastwood algorithm (Figure 1 below)                                                         | 21              | GDM, T2DM, T1DM, DM\_other, DM\_unlikely     |
-| `DDSC`               | DDSC algorithm (see [DDSC\_Algorithm\_Results\_V2\_0.pdf](DDSC_Algorithm_Results_V2_0.pdf)) | 14              | T2DM, T1DM, DM\_other, DM\_NOS, DM\_unlikely |
+| `--algorithm`        | Algorithm                           | Input variables | Diabetes types (variable `cat_diabetes`)     |
+| -------------------- | ----------------------------------- | --------------- | -------------------------------------------- |
+| `Eastwood` (default) | Eastwood algorithm (Figure 1 below) | 21              | GDM, T2DM, T1DM, DM\_other, DM\_unlikely     |
+| `DDSC`               | DDSC algorithm (Figure 2 below)     | 14              | T2DM, T1DM, DM\_other, DM\_NOS, DM\_unlikely |
 
 The value is case-insensitive (e.g. `--algorithm=ddsc` also works). If
 `--algorithm` is not provided, the action runs the Eastwood algorithm,
@@ -27,7 +27,7 @@ The algorithm can be chosen at the command line:
 
 ``` yaml
 diabetes_algo:
-  run: diabetes-algo:[version] --algorithm=DDSC --df_input=input.arrow
+  run: diabetes-algo:[version] --algorithm=DDSC --df_input=input.csv
 ```
 
 or with an `algorithm` key in the `config:`:
@@ -37,8 +37,11 @@ diabetes_algo:
   run: diabetes-algo:[version]
   config:
       algorithm: DDSC
-      df_input: input.arrow
+      df_input: input.csv
 ```
+
+`df_input` can be a .csv, .csv.gz, .rds, .arrow or .feather file in the
+`output/` directory.
 
 ## Eastwood algorithm (`--algorithm=Eastwood`, default)
 
@@ -47,25 +50,26 @@ The Eastwood pipeline:
   - Loads and double-checks 21 input variables
   - Runs the diabetes adjudication algorithm (Figure 1 below) to define
     the following Diabetes types:
-  - Gestational, Type 2, Type 1, Other, Unlikely (variable
-    ‘cat\_diabetes’: GDM, T2DM, T1DM, DM\_other, DM\_unlikely)
+      - Gestational, Type 2, Type 1, Other, Unlikely (variable
+        `cat_diabetes`: `GDM`, `T2DM`, `T1DM`, `DM_other`,
+        `DM_unlikely`)
   - Besides the categorical type variable, it provides the diagnosis
     date for each type. The default choice of diagnosis date sources for
     each type is:
-  - gestationaldm\_date: First date from GDM clinical codes
-  - t2dm\_date: First date from T1DM clinical codes, T2DM clinical
-    codes, unspecific diabetes clinical codes, and diabetes medication
-    codes
-  - t1dm\_date: First date from T1DM clinical codes, T2DM clinical
-    codes, unspecific diabetes clinical codes, and diabetes medication
-    codes
-  - otherdm\_date: First date from T1DM clinical codes, T2DM clinical
-    codes, unspecific diabetes clinical codes, diabetes medication
-    codes, and diabetes-specific procedure codes
+      - `gestationaldm_date`: First date from GDM clinical codes
+      - `t2dm_date`: First date from T1DM clinical codes, T2DM clinical
+        codes, unspecific diabetes clinical codes, and diabetes
+        medication codes
+      - `t1dm_date`: First date from T1DM clinical codes, T2DM clinical
+        codes, unspecific diabetes clinical codes, and diabetes
+        medication codes
+      - `otherdm_date`: First date from T1DM clinical codes, T2DM
+        clinical codes, unspecific diabetes clinical codes, diabetes
+        medication codes, and diabetes-specific procedure codes
   - Version 0.0.10 allows users to change the above-mentioned default
     choice of diagnosis date sources and define their own sources, see
-    args gestationaldm\_date\_sources, t1dm\_date\_sources,
-    t2dm\_date\_sources, otherdm\_date\_sources
+    arguments `gestationaldm_date_sources`, `t1dm_date_sources`,
+    `t2dm_date_sources`, `otherdm_date_sources`
   - The output dataset is saved to `output/Eastwood/`
 
 ## DDSC algorithm (`--algorithm=DDSC`)
@@ -73,21 +77,20 @@ The Eastwood pipeline:
 The DDSC pipeline:
 
   - Loads and double-checks 14 input variables
-  - Runs the DDSC diabetes adjudication algorithm (see
-    [DDSC\_Algorithm\_Results\_V2\_0.pdf](DDSC_Algorithm_Results_V2_0.pdf))
-    to define the following Diabetes types:
-  - Type 2, Type 1, Other, Not otherwise specified (NOS), Unlikely
-    (variable ‘cat\_diabetes’: T2DM, T1DM, DM\_other, DM\_NOS,
-    DM\_unlikely)
-  - Unlike the Eastwood algorithm, DDSC has no separate gestational
-    diabetes category, and it distinguishes diabetes of other specified
-    aetiology (DM\_other) from diabetes not otherwise specified
-    (DM\_NOS)
+  - Runs the DDSC diabetes adjudication algorithm (Figure 2 below) to
+    define the following Diabetes types:
+      - Type 2, Type 1, Other, Not otherwise specified (NOS), Unlikely
+        (variable `cat_diabetes`: `T2DM`, `T1DM`, `DM_other`, `DM_NOS`,
+        `DM_unlikely`)
+      - Unlike the Eastwood algorithm, DDSC has no separate gestational
+        diabetes category, and it distinguishes diabetes of other
+        specified aetiology (`DM_other`) from diabetes not otherwise
+        specified (`DM_NOS`)
   - Besides the categorical type variable, it provides one diagnosis
-    date (variable ‘diabetes\_diag\_date’): the first date of any
-    diabetes diagnosis code (T1DM, T2DM, Other, NOS) or of the first of
-    two consecutive high HbA1c readings, if more than a year before the
-    first diabetes code. It is missing for DM\_unlikely
+    date (variable `diabetes_diag_date`): the first date of any diabetes
+    diagnosis code (T1DM, T2DM, Other, NOS) or of the first of two
+    consecutive high HbA1c readings, if more than a year before the
+    first diabetes code. It is missing for `DM_unlikely`
   - The output dataset is saved to `output/DDSC/`
 
 ## Usage
@@ -100,8 +103,15 @@ OpenSAFELY dataset definition. IMPORTANT: The used codelists here are
 just examples. Users have to double-check these. Important is to adhere
 to the specified source (primary or secondary care) where these
 codelists should come from. Copy-paste the argument names into your yaml
-and map them to your input variable names. Example dataset definitions
-that define all input variables can be found here:
+and map them to your input variable names. The value of each argument is
+the name of the corresponding column in your input dataset
+(e.g. `--birth_date=dob`); if your column already has the default name,
+the argument can be left out. The placeholder after `=` in the lists
+below shows the format expected in that column: `YYYY-MM-DD` for dates,
+`INTEGER` for counts, `NUMERIC` for measurements (HbA1c in mmol/mol),
+and `CATEGORICAL` for ethnicity (allowed values are listed in its
+description). Example dataset definitions that define all input
+variables can be found here:
 
   - Eastwood (21 input variables):
     [analysis/dataset\_definition\_Eastwood.py](https://github.com/opensafely-actions/diabetes-algo/blob/main/analysis/dataset_definition_Eastwood.py)
@@ -115,8 +125,8 @@ that define all input variables can be found here:
     
     Options:
     --df_input=FILENAME.CSV
-    Input dataset. csv, csv.gz, rds, arrow, or a feather file. Assumed to be within
-    the directory 'output' [default input.csv]
+    Input dataset: .csv, .csv.gz, .rds, .arrow or .feather file, assumed to be
+    within the directory 'output' [default input.csv]
     
     --remove_helper=TRUE/FALSE
     Logical, indicating whether all helper variables (tmp_ and step_) are removed
@@ -125,7 +135,7 @@ that define all input variables can be found here:
     --birth_date=YYYY-MM-DD
     Birth date [default birth_date]
     
-    --ethnicity_cat=ETHNICITY_VARNAME
+    --ethnicity_cat=CATEGORICAL
     Ethnicity, in 6 categories, coded as follows: White, Mixed, Asian, Black,
     Other, Unknown. Guidance: https://pubmed.ncbi.nlm.nih.gov/38987774/ [default
     ethnicity_cat]
@@ -141,7 +151,7 @@ that define all input variables can be found here:
     First type 1 DM diagnosis date, from primary care only [default
     tmp_t1dm_primarycare_date]
     
-    --tmp_t1dm_count_num=T1DM_COUNT_VARNAME
+    --tmp_t1dm_count_num=INTEGER
     Count of all recorded Type 1 DM diagnosis codes, from both primary and
     secondary care [default tmp_t1dm_count_num]
     
@@ -156,7 +166,7 @@ that define all input variables can be found here:
     First type 2 DM diagnosis date, from primary care only [default
     tmp_t2dm_primarycare_date]
     
-    --tmp_t2dm_count_num=T2DM_COUNT_VARNAME
+    --tmp_t2dm_count_num=INTEGER
     Count of all recorded Type 2 DM diagnosis codes, from both primary and
     secondary care [default tmp_t2dm_count_num]
     
@@ -170,7 +180,7 @@ that define all input variables can be found here:
     https://www.opencodelists.org/codelist/bristol/diabetes-not-otherwise-specified-icd10/658c9971/)
     care [default otherdm_date]
     
-    --tmp_otherdm_count_num=OTHERDM_COUNT_VARNAME
+    --tmp_otherdm_count_num=INTEGER
     Count of all recorded other/unspecified DM diagnosis codes, from both primary
     and secondary care [default tmp_otherdm_count_num]
     
@@ -186,11 +196,11 @@ that define all input variables can be found here:
     https://www.opencodelists.org/codelist/user/hjforbes/nondiagnostic-diabetes-codes/50f30a3b/)
     only [default tmp_poccdm_date]
     
-    --tmp_poccdm_primarycare_count_num=NON_DIAG_DM_CODE_COUNT_VARNAME
+    --tmp_poccdm_primarycare_count_num=INTEGER
     Count of all recorded Non-diagnostic DM codes, from primary care only [default
     tmp_poccdm_primarycare_count_num]
     
-    --tmp_max_hba1c_mmol_mol_num=MAX_HBA1C_VARNAME
+    --tmp_max_hba1c_mmol_mol_num=NUMERIC
     Maximum HbA1c value recorded in query period, in mmol/mol (e.g.
     https://www.opencodelists.org/codelist/opensafely/glycated-haemoglobin-hba1c-tests-numerical-value/5134e926/)
     from primary care only [default tmp_max_hba1c_mmol_mol_num]
@@ -255,8 +265,8 @@ that define all input variables can be found here:
     t2dm_date,t1dm_date,otherdm_date,tmp_diabetes_medication_date,tmp_max_hba1c_date,tmp_poccdm_date]
     
     --df_output=FILENAME.CSV.GZ
-    Output dataset. csv.gz or rds file. This is assumed to be added to the
-    directory 'output/Eastwood' [default data_processed.csv.gz]
+    Output dataset: .csv.gz or .rds file, assumed to be added to the directory
+    'output/Eastwood' [default data_processed.csv.gz]
     
     --algorithm=EASTWOOD/DDSC
     Algorithm to run: Eastwood or DDSC (case-insensitive). If omitted, the action
@@ -275,8 +285,8 @@ that define all input variables can be found here:
     
     Options:
     --df_input=FILENAME.CSV
-    Input dataset. csv, csv.gz, rds, arrow, or a feather file. Assumed to be within
-    the directory 'output' [default input.csv]
+    Input dataset: .csv, .csv.gz, .rds, .arrow or .feather file, assumed to be
+    within the directory 'output' [default input.csv]
     
     --remove_helper=TRUE/FALSE
     Logical, indicating whether all helper variables (tmp_ and step_) are removed
@@ -295,7 +305,7 @@ that define all input variables can be found here:
     https://www.opencodelists.org/codelist/bristol/type-1-diabetes-icd10/4c7d263c/)
     care [default t1dm_date]
     
-    --t1dm_count_num=T1DM_COUNT_VARNAME
+    --t1dm_count_num=INTEGER
     Count of all recorded Type 1 DM diagnosis codes, from both primary and
     secondary care [default t1dm_count_num]
     
@@ -306,7 +316,7 @@ that define all input variables can be found here:
     https://www.opencodelists.org/codelist/bristol/type-2-diabetes-icd10/58a5f4da/)
     care [default t2dm_date]
     
-    --t2dm_count_num=T2DM_COUNT_VARNAME
+    --t2dm_count_num=INTEGER
     Count of all recorded Type 2 DM diagnosis codes, from both primary and
     secondary care [default t2dm_count_num]
     
@@ -322,7 +332,7 @@ that define all input variables can be found here:
     https://www.opencodelists.org/codelist/bristol/diabetes-not-otherwise-specified-icd10/658c9971/)
     care [default nosdm_date]
     
-    --two_consecutive_high_hba1c_date=TWO_CONSECUTIVE_HIGH_HBA1C_VARNAME
+    --two_consecutive_high_hba1c_date=YYYY-MM-DD
     Date of the first of two consecutive high HbA1c readings (>= 48 mmol/mol,
     within 2 years of each other), from primary care (e.g.
     https://www.opencodelists.org/codelist/opensafely/glycated-haemoglobin-hba1c-tests-numerical-value/5134e926/)
@@ -352,8 +362,8 @@ that define all input variables can be found here:
     first_diabetes_diag_or_high_hba1c_date]
     
     --df_output=FILENAME.CSV.GZ
-    Output dataset. csv.gz or rds file. This is assumed to be added to the
-    directory 'output' [default data_processed.csv.gz]
+    Output dataset: .csv.gz or .rds file, assumed to be added to the directory
+    'output/DDSC' [default data_processed.csv.gz]
     
     --algorithm=EASTWOOD/DDSC
     Algorithm to run: Eastwood or DDSC (case-insensitive). If omitted, the action
@@ -365,22 +375,35 @@ that define all input variables can be found here:
     -h, --help
     Show this help message and exit
 
-## Diabetes Adjudication Algorithm Flowchart (Eastwood)
+## Diabetes Adjudication Algorithm Flowcharts
+
+### Eastwood
 
 <div class="figure">
 
-<img src="diabetes-algo_fig.png" alt="Flowchart of the Diabetes adjudication algorithm" width="720" />
+<img src="diabetes-algo_fig.png" alt="Flowchart of the Eastwood diabetes adjudication algorithm" width="720" />
 
 <p class="caption">
 
-Figure 1.
+Figure 1. Eastwood algorithm.
 
 </p>
 
 </div>
 
-For the DDSC algorithm, see
-[DDSC\_Algorithm\_Results\_V2\_0.pdf](DDSC_Algorithm_Results_V2_0.pdf).
+### DDSC
+
+<div class="figure">
+
+<img src="DDSC_algorithm_fig.png" alt="Flowchart of the DDSC diabetes adjudication algorithm" width="1700" />
+
+<p class="caption">
+
+Figure 2. DDSC algorithm (version 2.0).
+
+</p>
+
+</div>
 
 ## Example YAML
 
@@ -468,6 +491,38 @@ diabetes_algo_via_config:
 
 For more information about reusable actions see
 [here](https://docs.opensafely.org/actions-reusable/).
+
+## Codelists
+
+The example codelists used in the example dataset definitions are listed
+in [codelists/codelists.txt](codelists/codelists.txt) and loaded in
+[analysis/codelists.py](analysis/codelists.py). They are examples only:
+please check that they suit your study, and use codes from the source
+(primary or secondary care) given in the argument descriptions above.
+
+## References
+
+  - Eastwood algorithm: Eastwood SV, Mathur R, Atkinson M, et
+    al. Algorithms for the Capture and Adjudication of Prevalent and
+    Incident Diabetes in UK Biobank. PLoS One. 2016;11(9):e0162388.
+    [doi:10.1371/journal.pone.0162388](https://doi.org/10.1371/journal.pone.0162388)
+  - DDSC algorithm: BHF Data Science Centre, DDSC diabetes algorithm
+    version 2.0:
+    <https://bhfdsc-hds-phenotypes-diabetes.share.connect.posit.cloud>
+    (see also
+    [DDSC\_Algorithm\_Results\_V2\_0.pdf](DDSC_Algorithm_Results_V2_0.pdf))
+
+## Repository structure
+
+| Path                                   | Content                                                                                                                                  |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `action.yaml`                          | Reusable action definition: runs `analysis/data_process.R`                                                                               |
+| `analysis/data_process.R`              | Entry point: reads `--algorithm` and runs the selected pipeline                                                                          |
+| `analysis/Eastwood/`, `analysis/DDSC/` | Pipeline of each algorithm (`data_process_*.R`) and its functions (`functions/`), incl. the algorithm itself (`fn_diabetes_algorithm.R`) |
+| `analysis/dataset_definition_*.py`     | Example ehrQL dataset definitions that create all input variables for each algorithm                                                     |
+| `analysis/codelists.py`, `codelists/`  | Example codelists                                                                                                                        |
+| `project.yaml`                         | Example pipeline that runs both algorithms on dummy data                                                                                 |
+| `README.Rmd`                           | Source of this README                                                                                                                    |
 
 # About the OpenSAFELY framework
 

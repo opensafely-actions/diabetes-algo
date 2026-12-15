@@ -45,7 +45,7 @@ option_list <- list(
     "--df_input",
     type = "character",
     default = "input.csv",
-    help = "Input dataset. csv, csv.gz, rds, arrow, or a feather file. Assumed to be within the directory 'output' [default %default]",
+    help = "Input dataset: .csv, .csv.gz, .rds, .arrow or .feather file, assumed to be within the directory 'output' [default %default]",
     metavar = "filename.csv"
   ),
   make_option(
@@ -67,7 +67,7 @@ option_list <- list(
     type = "character",
     default = "ethnicity_cat",
     help = "Ethnicity, in 6 categories, coded as follows: White, Mixed, Asian, Black, Other, Unknown. Guidance: https://pubmed.ncbi.nlm.nih.gov/38987774/ [default %default]",
-    metavar = "ethnicity_varname"
+    metavar = "CATEGORICAL"
   ),
   make_option(
     "--t1dm_date",
@@ -88,7 +88,7 @@ option_list <- list(
     type = "character",
     default = "tmp_t1dm_count_num",
     help = "Count of all recorded Type 1 DM diagnosis codes, from both primary and secondary care [default %default]",
-    metavar = "t1dm_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--t2dm_date",
@@ -109,7 +109,7 @@ option_list <- list(
     type = "character",
     default = "tmp_t2dm_count_num",
     help = "Count of all recorded Type 2 DM diagnosis codes, from both primary and secondary care [default %default]",
-    metavar = "t2dm_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--otherdm_date",
@@ -123,7 +123,7 @@ option_list <- list(
     type = "character",
     default = "tmp_otherdm_count_num",
     help = "Count of all recorded other/unspecified DM diagnosis codes, from both primary and secondary care [default %default]",
-    metavar = "otherdm_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--gestationaldm_date",
@@ -144,14 +144,14 @@ option_list <- list(
     type = "character",
     default = "tmp_poccdm_primarycare_count_num",
     help = "Count of all recorded Non-diagnostic DM codes, from primary care only [default %default]",
-    metavar = "non_diag_dm_code_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--tmp_max_hba1c_mmol_mol_num",
     type = "character",
     default = "tmp_max_hba1c_mmol_mol_num",
     help = "Maximum HbA1c value recorded in query period, in mmol/mol (e.g. https://www.opencodelists.org/codelist/opensafely/glycated-haemoglobin-hba1c-tests-numerical-value/5134e926/) from primary care only [default %default]",
-    metavar = "max_hba1c_varname"
+    metavar = "NUMERIC"
   ),
   make_option(
     "--tmp_max_hba1c_date",
@@ -227,7 +227,7 @@ option_list <- list(
     "--df_output",
     type = "character",
     default = "data_processed.csv.gz",
-    help = "Output dataset. csv.gz or rds file. This is assumed to be added to the directory 'output/Eastwood' [default %default]",
+    help = "Output dataset: .csv.gz or .rds file, assumed to be added to the directory 'output/Eastwood' [default %default]",
     metavar = "filename.csv.gz"
   ),
   make_option(

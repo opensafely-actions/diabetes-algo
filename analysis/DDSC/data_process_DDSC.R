@@ -40,7 +40,7 @@ option_list <- list(
     "--df_input",
     type = "character",
     default = "input.csv",
-    help = "Input dataset. csv, csv.gz, rds, arrow, or a feather file. Assumed to be within the directory 'output' [default %default]",
+    help = "Input dataset: .csv, .csv.gz, .rds, .arrow or .feather file, assumed to be within the directory 'output' [default %default]",
     metavar = "filename.csv"
   ),
   make_option(
@@ -76,7 +76,7 @@ option_list <- list(
     type = "character",
     default = "t1dm_count_num",
     help = "Count of all recorded Type 1 DM diagnosis codes, from both primary and secondary care [default %default]",
-    metavar = "t1dm_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--t2dm_date",
@@ -90,7 +90,7 @@ option_list <- list(
     type = "character",
     default = "t2dm_count_num",
     help = "Count of all recorded Type 2 DM diagnosis codes, from both primary and secondary care [default %default]",
-    metavar = "t2dm_count_varname"
+    metavar = "INTEGER"
   ),
   make_option(
     "--otherdm_date",
@@ -111,7 +111,7 @@ option_list <- list(
     type = "character",
     default = "two_consecutive_high_hba1c_date",
     help = "Date of the first of two consecutive high HbA1c readings (>= 48 mmol/mol, within 2 years of each other), from primary care (e.g. https://www.opencodelists.org/codelist/opensafely/glycated-haemoglobin-hba1c-tests-numerical-value/5134e926/) only [default %default]",
-    metavar = "two_consecutive_high_hba1c_varname"
+    metavar = "YYYY-MM-DD"
   ),
   make_option(
     "--insulin_date",
@@ -152,7 +152,7 @@ option_list <- list(
     "--df_output",
     type = "character",
     default = "data_processed.csv.gz",
-    help = "Output dataset. csv.gz or rds file. This is assumed to be added to the directory 'output' [default %default]",
+    help = "Output dataset: .csv.gz or .rds file, assumed to be added to the directory 'output/DDSC' [default %default]",
     metavar = "filename.csv.gz"
   ),
   make_option(

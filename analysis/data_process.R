@@ -1,8 +1,10 @@
 ################################################################################
 ## Entry point of the diabetes-algo reusable action (see action.yaml)
-# 1. Reads the --algorithm argument (command line, or "algorithm" in the YAML
-#    config, which takes precedence)
-# 2. Runs the corresponding pipeline:
+# 1. Reads the --algorithm argument from the command line
+# 2. Reads "algorithm" from the YAML config, which takes precedence
+# 3. Otherwise, uses the default algorithm (Eastwood)
+# 4. Checks that the algorithm name is valid
+# 5. Runs the selected algorithm:
 #    - Eastwood (default): analysis/Eastwood/data_process_Eastwood.R
 #    - DDSC:               analysis/DDSC/data_process_DDSC.R
 ################################################################################
@@ -29,10 +31,10 @@ get_arg_value <- function(args, name) {
   NULL
 }
 
-# 1. Command line argument
+# 1. Read the algorithm from the command line argument
 algorithm <- get_arg_value(args, "algorithm")
 
-# 2. "algorithm" in the config parsed from the YAML overrides the command line
+# 2. Read "algorithm" from the YAML config, which overrides the command line
 #    (same precedence as in the data_process scripts: modifyList(opt, config))
 config_json <- get_arg_value(args, "config")
 if (!is.null(config_json) && config_json != "") {
@@ -42,12 +44,13 @@ if (!is.null(config_json) && config_json != "") {
   }
 }
 
-# 3. Otherwise, default
+# 3. Otherwise, use the default algorithm
 if (is.null(algorithm)) {
   algorithm <- default_algorithm
   print(paste0("No --algorithm provided, using default: ", algorithm))
 }
 
+# 4. Check that the algorithm name is valid (case-insensitive)
 algorithm <- tolower(trimws(as.character(algorithm)))
 if (!algorithm %in% names(algorithm_paths)) {
   stop(
@@ -56,5 +59,6 @@ if (!algorithm %in% names(algorithm_paths)) {
   )
 }
 
+# 5. Run the selected algorithm
 print(paste0("Running diabetes algorithm: ", algorithm))
 source(do.call(here::here, as.list(algorithm_paths[[algorithm]])))

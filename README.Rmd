@@ -257,7 +257,8 @@ They are examples only: please check that they suit your study, and use codes fr
 |---|---|
 | `action.yaml` | Reusable action definition: runs `analysis/data_process.R` |
 | `analysis/data_process.R` | Entry point: reads `--algorithm` and runs the selected pipeline |
-| `analysis/Eastwood/`, `analysis/DDSC/` | Pipeline of each algorithm (`data_process_*.R`) and its functions (`functions/`), incl. the algorithm itself (`fn_diabetes_algorithm.R`) |
+| `analysis/Eastwood/`, `analysis/DDSC/` | Pipeline of each algorithm (`data_process_*.R`) and its functions (`functions/`), incl. the algorithm itself (`fn_diabetes_algorithm.R`), and the template and list of arrows of its annotated flowchart (`flowchart/`) |
+| `analysis/functions/fn_flowchart.R` | Shared code that builds the annotated flowchart (`--flowchart=TRUE`) of either algorithm |
 | `analysis/dataset_definition_*.py` | Example ehrQL dataset definitions that create all input variables for each algorithm |
 | `analysis/codelists.py`, `codelists/` | Example codelists |
 | `project.yaml` | Example pipeline that runs both algorithms on dummy data |

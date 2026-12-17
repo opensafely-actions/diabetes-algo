@@ -426,7 +426,7 @@ core <- fn_diabetes_algorithm(
 )
 
 ################################################################################
-# Annotated flowchart (needs the step_ helper variables, so before removing them)
+# Annotated flowchart (needs the step_ helper variables, so before removing them, we add this chapter)
 ################################################################################
 if (opt$flowchart == TRUE) {
   print("Create the annotated flowchart (midpoint 6 rounded counts)")

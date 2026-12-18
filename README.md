@@ -93,6 +93,45 @@ The DDSC pipeline:
     first diabetes code. It is missing for `DM_unlikely`
   - The output dataset is saved to `output/DDSC/`
 
+## Annotated flowchart (`--flowchart=TRUE`, optional)
+
+Both algorithms can also save an annotated version of their flowchart,
+showing how many patients follow each arrow (with the % of the patients
+entering that step) and end up in each final category. It is off by
+default; switch it on with `--flowchart=TRUE` (or `flowchart: TRUE` in
+the `config:`).
+
+Two files are written to `output/Eastwood/` or `output/DDSC/`, named
+after `--df_output` and the algorithm (e.g. `data_processed.csv.gz` with
+`--algorithm=DDSC` gives):
+
+  - `data_processed_DDSC_flowchart.svg`: the annotated flowchart, with
+    the date it was generated and the reference of the algorithm
+  - `data_processed_DDSC_flowchart_counts.csv`: the underlying counts,
+    which output checkers need alongside the figure
+
+Both are disclosure-safe and can be declared as `moderately_sensitive`
+outputs: all counts and denominators use midpoint 6 rounding
+(`roundmid_any(x, to = 6)`, see the [OpenSAFELY SDC
+guidance](https://docs.opensafely.org/outputs/sdc/)), and percentages
+are derived from the rounded counts. The code is in
+`analysis/functions/fn_flowchart.R`; the flowchart templates and the
+list of arrows are in `analysis/Eastwood/flowchart/` and
+`analysis/DDSC/flowchart/`.
+
+``` yaml
+diabetes_algo:
+  run: diabetes-algo:[version] --algorithm=DDSC --df_input=input.arrow --flowchart=TRUE
+  needs:
+  - generate_dataset
+  outputs:
+    highly_sensitive:
+      csv.gz: output/DDSC/data_processed.csv.gz
+    moderately_sensitive:
+      flowchart: output/DDSC/data_processed_DDSC_flowchart.svg
+      flowchart_counts: output/DDSC/data_processed_DDSC_flowchart_counts.csv
+```
+
 ## Usage
 
 The input variables/arguments/options to the action are specified using
@@ -131,6 +170,12 @@ variables can be found here:
     --remove_helper=TRUE/FALSE
     Logical, indicating whether all helper variables (tmp_ and step_) are removed
     [default TRUE]
+    
+    --flowchart=TRUE/FALSE
+    Logical, indicating whether the annotated flowchart (number of patients
+    following each arrow, midpoint 6 rounded) is saved as <df_output
+    name>_Eastwood_flowchart.svg and <df_output name>_Eastwood_flowchart_counts.csv
+    in output/Eastwood [default FALSE]
     
     --birth_date=YYYY-MM-DD
     Birth date [default birth_date]
@@ -291,6 +336,12 @@ variables can be found here:
     --remove_helper=TRUE/FALSE
     Logical, indicating whether all helper variables (tmp_ and step_) are removed
     [default TRUE]
+    
+    --flowchart=TRUE/FALSE
+    Logical, indicating whether the annotated flowchart (number of patients
+    following each arrow, midpoint 6 rounded) is saved as <df_output
+    name>_DDSC_flowchart.svg and <df_output name>_DDSC_flowchart_counts.csv in
+    output/DDSC [default FALSE]
     
     --birth_date=YYYY-MM-DD
     Birth date [default birth_date]
@@ -514,15 +565,16 @@ please check that they suit your study, and use codes from the source
 
 ## Repository structure
 
-| Path                                   | Content                                                                                                                                  |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `action.yaml`                          | Reusable action definition: runs `analysis/data_process.R`                                                                               |
-| `analysis/data_process.R`              | Entry point: reads `--algorithm` and runs the selected pipeline                                                                          |
-| `analysis/Eastwood/`, `analysis/DDSC/` | Pipeline of each algorithm (`data_process_*.R`) and its functions (`functions/`), incl. the algorithm itself (`fn_diabetes_algorithm.R`) |
-| `analysis/dataset_definition_*.py`     | Example ehrQL dataset definitions that create all input variables for each algorithm                                                     |
-| `analysis/codelists.py`, `codelists/`  | Example codelists                                                                                                                        |
-| `project.yaml`                         | Example pipeline that runs both algorithms on dummy data                                                                                 |
-| `README.Rmd`                           | Source of this README                                                                                                                    |
+| Path                                   | Content                                                                                                                                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `action.yaml`                          | Reusable action definition: runs `analysis/data_process.R`                                                                                                                                                              |
+| `analysis/data_process.R`              | Entry point: reads `--algorithm` and runs the selected pipeline                                                                                                                                                         |
+| `analysis/Eastwood/`, `analysis/DDSC/` | Pipeline of each algorithm (`data_process_*.R`) and its functions (`functions/`), incl. the algorithm itself (`fn_diabetes_algorithm.R`), and the template and list of arrows of its annotated flowchart (`flowchart/`) |
+| `analysis/functions/fn_flowchart.R`    | Shared code that builds the annotated flowchart (`--flowchart=TRUE`) of either algorithm                                                                                                                                |
+| `analysis/dataset_definition_*.py`     | Example ehrQL dataset definitions that create all input variables for each algorithm                                                                                                                                    |
+| `analysis/codelists.py`, `codelists/`  | Example codelists                                                                                                                                                                                                       |
+| `project.yaml`                         | Example pipeline that runs both algorithms on dummy data                                                                                                                                                                |
+| `README.Rmd`                           | Source of this README                                                                                                                                                                                                   |
 
 # About the OpenSAFELY framework
 

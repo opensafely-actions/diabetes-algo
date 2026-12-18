@@ -59,7 +59,7 @@ option_list <- list(
     "--flowchart",
     type = "logical",
     default = FALSE,
-    help = "Logical, indicating whether the annotated flowchart (number of patients following each arrow, midpoint 6 rounded) is saved as <df_output name>_flowchart.svg and <df_output name>_flowchart_counts.csv in output/Eastwood [default %default]",
+    help = "Logical, indicating whether the annotated flowchart (number of patients following each arrow, midpoint 6 rounded) is saved as <df_output name>_Eastwood_flowchart.svg and <df_output name>_Eastwood_flowchart_counts.csv in output/Eastwood [default %default]",
     metavar = "TRUE/FALSE"
   ),
   make_option(
@@ -439,7 +439,7 @@ if (opt$flowchart == TRUE) {
     output_stem = here::here(
       "output",
       "Eastwood",
-      paste0(sub("\\.(csv\\.gz|csv|rds)$", "", opt$df_output), "_flowchart")
+      paste0(sub("\\.(csv\\.gz|csv|rds)$", "", opt$df_output), "_Eastwood_flowchart")
     )
   )
 }

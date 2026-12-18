@@ -54,7 +54,7 @@ option_list <- list(
     "--flowchart",
     type = "logical",
     default = FALSE,
-    help = "Logical, indicating whether the annotated flowchart (number of patients following each arrow, midpoint 6 rounded) is saved as <df_output name>_flowchart.svg and <df_output name>_flowchart_counts.csv in output/DDSC [default %default]",
+    help = "Logical, indicating whether the annotated flowchart (number of patients following each arrow, midpoint 6 rounded) is saved as <df_output name>_DDSC_flowchart.svg and <df_output name>_DDSC_flowchart_counts.csv in output/DDSC [default %default]",
     metavar = "TRUE/FALSE"
   ),
   make_option(
@@ -327,7 +327,7 @@ if (opt$flowchart == TRUE) {
     output_stem = here::here(
       "output",
       "DDSC",
-      paste0(sub("\\.(csv\\.gz|csv|rds)$", "", opt$df_output), "_flowchart")
+      paste0(sub("\\.(csv\\.gz|csv|rds)$", "", opt$df_output), "_DDSC_flowchart")
     )
   )
 }

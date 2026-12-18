@@ -2,7 +2,7 @@
 <!-- Eastwood diabetes algorithm: annotated flowchart template.
      {{<key>_n}} / {{<key>_pct}} placeholders are filled by analysis/functions/fn_flowchart.R
      with midpoint 6 rounded counts (keys: see analysis/Eastwood/flowchart/flowchart_edges.csv). -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="1555" viewBox="0 0 1110 1555">
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="1625" viewBox="0 0 1110 1625">
   <defs>
     <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3a6fc4"/></marker>
   </defs>
@@ -21,7 +21,7 @@
     .c { font-size: 11px; fill: #333; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
     .note { font-size: 11.5px; fill: #333; }
   </style>
-  <rect width="1110" height="1555" fill="#fff"/>
+  <rect width="1110" height="1625" fill="#fff"/>
 
   <text x="20" y="32" class="title">Eastwood diabetes algorithm: patient flow</text>
 
@@ -233,4 +233,9 @@
   <text x="20" y="1501" class="note">* Step 6e: if the type 2 and type 1 codes have the same date, type 1 overrules type 2.</text>
   <text x="20" y="1518" class="note">&#8226; Statistical disclosure control: counts rounded with midpoint 6 rounding (roundmid_any, to = 6; a rounded count x &gt; 0 stands for x &#8722; 2 to x + 3);</text>
   <text x="30" y="1534" class="note">percentages derived from the rounded counts, so numbers may not add up exactly.</text>
+
+  <!-- Footer: generation date and reference -->
+  <text x="20" y="1564" class="note">Generated on {{generated_date}} with the diabetes-algo OpenSAFELY action (--algorithm=Eastwood).</text>
+  <text x="20" y="1582" class="note">Reference: Eastwood SV, Mathur R, Atkinson M, et al. Algorithms for the Capture and Adjudication of Prevalent and Incident Diabetes in UK Biobank.</text>
+  <text x="30" y="1598" class="note">PLoS One. 2016;11(9):e0162388. doi:10.1371/journal.pone.0162388</text>
 </svg>

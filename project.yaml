@@ -15,8 +15,8 @@ actions:
       highly_sensitive:
         csv.gz: output/Eastwood/data_processed.csv.gz
       moderately_sensitive:
-        flowchart: output/Eastwood/data_processed_flowchart.svg
-        flowchart_counts: output/Eastwood/data_processed_flowchart_counts.csv
+        flowchart: output/Eastwood/data_processed_Eastwood_flowchart.svg
+        flowchart_counts: output/Eastwood/data_processed_Eastwood_flowchart_counts.csv
 
   generate_dataset_Eastwood_2:
       run: ehrql:v1 generate-dataset analysis/dataset_definition_Eastwood.py --output output/input_Eastwood2.csv
@@ -82,8 +82,8 @@ actions:
       highly_sensitive:
         csv.gz: output/DDSC/data_processed.csv.gz
       moderately_sensitive:
-        flowchart: output/DDSC/data_processed_flowchart.svg
-        flowchart_counts: output/DDSC/data_processed_flowchart_counts.csv
+        flowchart: output/DDSC/data_processed_DDSC_flowchart.svg
+        flowchart_counts: output/DDSC/data_processed_DDSC_flowchart_counts.csv
 
   generate_dataset_DDSC_2:
       run: ehrql:v1 generate-dataset analysis/dataset_definition_DDSC.py --output output/input_DDSC2.csv

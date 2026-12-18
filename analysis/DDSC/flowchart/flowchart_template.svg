@@ -2,7 +2,7 @@
 <!-- DDSC diabetes algorithm (v2.0): annotated flowchart template.
      {{<key>_n}} / {{<key>_pct}} placeholders are filled by analysis/functions/fn_flowchart.R
      with midpoint 6 rounded counts (keys: see analysis/DDSC/flowchart/flowchart_edges.csv). -->
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1830" viewBox="0 0 1100 1830">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1870" viewBox="0 0 1100 1870">
   <defs>
     <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a8f3a"/></marker>
     <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d7192d"/></marker>
@@ -28,7 +28,7 @@
     .cn { fill: #d7192d; }
     .note { font-size: 11.5px; fill: #333; }
   </style>
-  <rect width="1100" height="1830" fill="#fff"/>
+  <rect width="1100" height="1870" fill="#fff"/>
 
   <text x="20" y="34" class="title">DDSC diabetes algorithm (v2.0): patient flow</text>
   <text x="20" y="54" class="subtitle">Number of patients following each arrow, with % of the patients entering that step</text>
@@ -236,4 +236,8 @@
   <text x="20" y="1753" class="note">&#8226; Step 4 is reached from Step 2 (NO) and Step 3 (NO); Step 8 is reached from Step 3.1 (NO) and Step 7 (NO).</text>
   <text x="20" y="1771" class="note">&#8226; Statistical disclosure control: all counts are rounded with midpoint 6 rounding (roundmid_any, to = 6), i.e. a rounded count x &gt; 0 stands for a true</text>
   <text x="30" y="1787" class="note">count between x &#8722; 2 and x + 3. Percentages are derived from the rounded counts, so numbers may not add up exactly.</text>
+
+  <!-- Footer: generation date and reference -->
+  <text x="20" y="1817" class="note">Generated on {{generated_date}} with the diabetes-algo OpenSAFELY action (--algorithm=DDSC).</text>
+  <text x="20" y="1835" class="note">Reference: BHF Data Science Centre, DDSC diabetes algorithm version 2.0: https://bhfdsc-hds-phenotypes-diabetes.share.connect.posit.cloud</text>
 </svg>

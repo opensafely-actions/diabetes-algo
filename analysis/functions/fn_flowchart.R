@@ -6,7 +6,7 @@
 # 4. Writes the rounded counts table (.csv) and fills the rounded counts into the algorithm's SVG flowchart template (.svg)
 ################################################################################
 
-roundmid_any <- function(x, to = 1) {
+roundmid_any <- function(x, to = 6) {
   # like ceiling_any, but centers on (integer) midpoint of the rounding points
   if (to == 0) {
     return(x)
@@ -104,9 +104,10 @@ fn_flowchart_sdc <- function(counts) {
     )
 }
 
-# Replace the {{<key>_n}} and {{<key>_pct}} placeholders in the SVG template
+# Replace the {{<key>_n}} and {{<key>_pct}} placeholders in the SVG template, and {{generated_date}} with the date the flowchart is created
 fn_flowchart_svg <- function(counts_sdc, template_path) {
   svg <- paste(readLines(template_path, warn = FALSE), collapse = "\n")
+  svg <- gsub("{{generated_date}}", format(Sys.Date(), "%Y-%m-%d"), svg, fixed = TRUE)
 
   n_str <- formatC(counts_sdc$n_midpoint6, format = "d", big.mark = ",")
   pct_str <- ifelse(

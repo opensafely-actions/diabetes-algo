@@ -102,11 +102,13 @@ default; switch it on with `--flowchart=TRUE` (or `flowchart: TRUE` in
 the `config:`).
 
 Two files are written to `output/Eastwood/` or `output/DDSC/`, named
-after `--df_output` (e.g. `data_processed.csv.gz` gives):
+after `--df_output` and the algorithm (e.g. `data_processed.csv.gz` with
+`--algorithm=DDSC` gives):
 
-  - `data_processed_flowchart.svg`: the annotated flowchart
-  - `data_processed_flowchart_counts.csv`: the underlying counts, which
-    output checkers need alongside the figure
+  - `data_processed_DDSC_flowchart.svg`: the annotated flowchart, with
+    the date it was generated and the reference of the algorithm
+  - `data_processed_DDSC_flowchart_counts.csv`: the underlying counts,
+    which output checkers need alongside the figure
 
 Both are disclosure-safe and can be declared as `moderately_sensitive`
 outputs: all counts and denominators use midpoint 6 rounding
@@ -126,8 +128,8 @@ diabetes_algo:
     highly_sensitive:
       csv.gz: output/DDSC/data_processed.csv.gz
     moderately_sensitive:
-      flowchart: output/DDSC/data_processed_flowchart.svg
-      flowchart_counts: output/DDSC/data_processed_flowchart_counts.csv
+      flowchart: output/DDSC/data_processed_DDSC_flowchart.svg
+      flowchart_counts: output/DDSC/data_processed_DDSC_flowchart_counts.csv
 ```
 
 ## Usage
@@ -172,8 +174,8 @@ variables can be found here:
     --flowchart=TRUE/FALSE
     Logical, indicating whether the annotated flowchart (number of patients
     following each arrow, midpoint 6 rounded) is saved as <df_output
-    name>_flowchart.svg and <df_output name>_flowchart_counts.csv in
-    output/Eastwood [default FALSE]
+    name>_Eastwood_flowchart.svg and <df_output name>_Eastwood_flowchart_counts.csv
+    in output/Eastwood [default FALSE]
     
     --birth_date=YYYY-MM-DD
     Birth date [default birth_date]
@@ -338,8 +340,8 @@ variables can be found here:
     --flowchart=TRUE/FALSE
     Logical, indicating whether the annotated flowchart (number of patients
     following each arrow, midpoint 6 rounded) is saved as <df_output
-    name>_flowchart.svg and <df_output name>_flowchart_counts.csv in output/DDSC
-    [default FALSE]
+    name>_DDSC_flowchart.svg and <df_output name>_DDSC_flowchart_counts.csv in
+    output/DDSC [default FALSE]
     
     --birth_date=YYYY-MM-DD
     Birth date [default birth_date]

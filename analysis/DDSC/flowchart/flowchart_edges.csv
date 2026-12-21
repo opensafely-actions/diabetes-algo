@@ -1,0 +1,23 @@
+key,step,answer,target,description
+s1_yes,step_1,Yes,DM_other,Step 1 YES (any Diabetes Other code) -> Diabetes Other
+s1_no,step_1,No,,Step 1 NO -> Step 2
+s2_yes,step_2,Yes,,Step 2 YES (prescribing data coverage available) -> Step 3
+s2_no,step_2,No,,Step 2 NO -> Step 4
+s3_yes,step_3,Yes,,Step 3 YES (not on insulin and >1 year from diagnosis) -> Step 3.1
+s3_no,step_3,No,,Step 3 NO -> Step 4
+s3_1_yes,step_3_1,Yes,T2DM,Step 3.1 YES (any Type 2 code) -> Type 2
+s3_1_no,step_3_1,No,,Step 3.1 NO -> Step 8
+s4_yes,step_4,Yes,T1DM,Step 4 YES (Type 1 codes and no Type 2 codes) -> Type 1
+s4_no,step_4,No,,Step 4 NO -> Step 5
+s5_yes,step_5,Yes,T2DM,Step 5 YES (Type 2 codes and no Type 1 codes) -> Type 2
+s5_no,step_5,No,,Step 5 NO -> Step 6
+s6_yes,step_6,Yes,,Step 6 YES (Type 1 and Type 2 codes) -> Step 6.1
+s6_no,step_6,No,,Step 6 NO -> Step 7
+s6_1_yes,step_6_1,Yes,T1DM,Step 6.1 YES (Type 1 / Type 2 code count > 1) -> Type 1
+s6_1_no,step_6_1,No,T2DM,Step 6.1 NO -> Type 2
+s7_yes,step_7,Yes,T1DM,Step 7 YES (diagnosed <35 years and insulin within 1 year) -> Type 1
+s7_no,step_7,No,,Step 7 NO -> Step 8
+s8_yes,step_8,Yes,DM_NOS,Step 8 YES (any Diabetes NOS code) -> Diabetes NOS
+s8_no,step_8,No,,Step 8 NO -> Step 9
+s9_yes,step_9,Yes,DM_NOS,Step 9 YES (>=2 of antidiabetic drug / 2 consecutive high HbA1c / insulin) -> Diabetes NOS
+s9_no,step_9,No,DM_unlikely,Step 9 NO -> Diabetes Unlikely

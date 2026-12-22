@@ -12,7 +12,7 @@
 # 10 Save output dataset (data_processed.rds)
 ################################################################################
 
-print("diabetes-algo version: v0.0.14")
+print("diabetes-algo version: v0.0.16")
 
 ################################################################################
 # Import libraries and functions

@@ -1,8 +1,15 @@
+# [v0.0.16](https://github.com/opensafely-actions/diabetes-algo/releases/tag/v0.0.16)
+
+* Added the DDSC algorithm (version 2.0), selected with `--algorithm=DDSC`; Eastwood remains the default
+* Restructured `analysis/` into `Eastwood/` and `DDSC/` subfolders; `analysis/data_process.R` is now the entry point that runs the selected algorithm
+* Outputs are now written to `output/Eastwood/` or `output/DDSC/` (previously `output/`): update the output paths in your `project.yaml`
+* Added the optional annotated flowchart (`--flowchart=TRUE`), with midpoint 6 rounded counts
+* Updated the example codelists to SNOMED (NHSD refsets) and Bristol SNOMED/ICD-10 lists
+* Reworked the README
+
 # [v0.0.15](https://github.com/opensafely-actions/diabetes-algo/releases/tag/v0.0.15)
 
-* Restructured `analysis/` into algorithm-specific `Eastwood/` and `DDSC/` subfolders, in preparation for the new DDSC algorithm
-* `action.yaml` and `project.yaml` now run `analysis/Eastwood/data_process.R`, and outputs are written to `output/Eastwood/` (previously `analysis/data_process.R` and `output/`)
-* Updated README to reflect the new output paths
+* Bump mathieudutour/github-tag-action from 6.2 to 7
 
 # [v0.0.14](https://github.com/opensafely-actions/diabetes-algo/releases/tag/v0.0.14)
 
